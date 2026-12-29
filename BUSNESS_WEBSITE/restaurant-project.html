@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="theme-color" content="#071426">
+  <link rel="icon" type="image/svg+xml" href="images/favicon-jma.svg">
+
+  <title>Restaurant Website Concept | J.M.A TECHNOLOGIES</title>
+
+  <meta name="description"
+        content="A sample restaurant website concept featuring menu items, prices, restaurant information, and contact details.">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Restaurant Website Concept | J.M.A TECHNOLOGIES">
+  <meta property="og:description" content="A sample restaurant website concept featuring menu items, prices, restaurant information, and contact details.">
+  <meta property="og:site_name" content="J.M.A TECHNOLOGIES">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Restaurant Website Concept | J.M.A TECHNOLOGIES">
+  <meta name="twitter:description" content="A sample restaurant website concept featuring menu items, prices, restaurant information, and contact details.">
+
+  <style>
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #fffaf3;
+      color: #29221d;
+      line-height: 1.7;
+    }
+
+    header {
+      background: #25170f;
+      color: white;
+      padding: 20px 8%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+
+    header h1 {
+      color: #e9a23b;
+      font-size: 25px;
+    }
+
+    nav {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+      transition: color 180ms ease;
+    }
+
+    nav a:hover {
+      color: #e9a23b;
+    }
+
+    .hero {
+      min-height: 420px;
+      padding: 100px 20px;
+      text-align: center;
+      background: linear-gradient(
+        rgba(37, 23, 15, 0.85),
+        rgba(37, 23, 15, 0.85)
+      );
+      color: white;
+    }
+
+    .hero h2 {
+      font-size: 45px;
+      color: #e9a23b;
+      margin-bottom: 15px;
+      line-height: 1.2;
+      overflow-wrap: anywhere;
+    }
+
+    .hero p {
+      max-width: 650px;
+      margin: 0 auto 25px;
+    }
+
+    .btn {
+      display: inline-block;
+      background: #e9a23b;
+      color: #25170f;
+      padding: 12px 25px;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: background-color 180ms ease, color 180ms ease, transform 180ms ease, box-shadow 180ms ease;
+    }
+
+    .btn:hover {
+      background: #ffc66d;
+    }
+
+    section {
+      padding: 65px 8%;
+      text-align: center;
+    }
+
+    section h2 {
+      font-size: 32px;
+      margin-bottom: 20px;
+      color: #8a4b19;
+    }
+
+    .about p {
+      max-width: 750px;
+      margin: auto;
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 25px;
+      margin-top: 35px;
+    }
+
+    .menu-card {
+      background: white;
+      padding: 30px 20px;
+      border-radius: 12px;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+      border: 1px solid #f0e3d2;
+      transition: box-shadow 220ms ease, border-color 220ms ease;
+    }
+
+    .menu-card .food-icon {
+      height: 190px;
+      margin: -30px -20px 18px;
+      overflow: hidden;
+      border-radius: 12px 12px 0 0;
+    }
+
+    .food-photo {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 250ms ease;
+    }
+
+    .menu-card:hover .food-photo {
+      transform: scale(1.035);
+    }
+
+    .menu-card h3 {
+      color: #8a4b19;
+      margin-bottom: 10px;
+    }
+
+    .price {
+      display: block;
+      margin-top: 15px;
+      color: #c47b20;
+      font-weight: bold;
+    }
+
+    .contact {
+      background: #f3e8d9;
+    }
+
+    footer {
+      background: #25170f;
+      color: white;
+      text-align: center;
+      padding: 25px;
+    }
+
+    footer a {
+      color: #e9a23b;
+      text-decoration: none;
+    }
+
+    @media (max-width: 800px) {
+      .menu-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .hero h2 {
+        font-size: 35px;
+      }
+    }
+
+    @media (max-width: 550px) {
+      header {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .hero h2 {
+        max-width: 100%;
+        font-size: clamp(24px, 6.2vw, 27px);
+        white-space: normal;
+        overflow-wrap: anywhere;
+      }
+
+      .hero p,
+      .about p {
+        overflow-wrap: anywhere;
+      }
+
+      section h2 {
+        font-size: clamp(25px, 7vw, 30px);
+        line-height: 1.2;
+        white-space: normal;
+        overflow-wrap: anywhere;
+      }
+
+      nav {
+        justify-content: center;
+        gap: 12px;
+      }
+
+      .menu-grid {
+        grid-template-columns: 1fr;
+      }
+
+      section {
+        padding: 50px 20px;
+      }
+
+      .menu-card .food-icon {
+        height: 210px;
+      }
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .menu-card:hover {
+        border-color: #e9a23b;
+        box-shadow: 0 9px 25px rgba(37, 23, 15, 0.13);
+      }
+
+      .menu-card:hover .food-photo {
+        transform: scale(1.035);
+      }
+    }
+
+    @media (hover: none), (pointer: coarse) {
+      .menu-card:hover .food-photo {
+        transform: none;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+      }
+
+      .motion-enabled .reveal {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+      }
+
+      .menu-card:hover .food-photo,
+      .btn:hover,
+      nav a:hover {
+        transform: none !important;
+      }
+    }
+
+    a:focus-visible,
+    button:focus-visible {
+      outline: 3px solid #e9a23b;
+      outline-offset: 3px;
+    }
+
+    .motion-enabled section:not(#home):not(.hero) h2 {
+      animation: none;
+    }
+
+    .motion-enabled .reveal {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 420ms ease var(--reveal-delay, 0ms), transform 420ms ease var(--reveal-delay, 0ms);
+    }
+
+    .motion-enabled .reveal.is-visible {
+      opacity: 1;
+      transform: none;
+    }
+
+  </style>
+  <script src="animations.js" defer></script>
+
+</head>
+
+<body>
+
+  <header>
+
+    <h1>THE GOLDEN PLATE</h1>
+
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#menu">Menu</a>
+      <a href="#contact">Contact</a>
+    </nav>
+
+  </header>
+
+  <section class="hero" id="home">
+
+    <h2>Welcome to The Golden Plate</h2>
+
+    <p>
+      Discover delicious flavors, fresh ingredients
+      and an unforgettable dining experience.
+    </p>
+
+    <a href="#menu" class="btn">
+      Explore Our Menu
+    </a>
+
+  </section>
+
+  <section class="about" id="about">
+
+    <h2>About Our Restaurant</h2>
+	
+	<p>
+      The Golden Plate is a restaurant concept
+      focused on quality food, welcoming service
+      and memorable dining experiences.
+      Every meal is prepared with care and passion.
+    </p>
+
+  </section>
+
+  <section id="menu">
+
+    <h2>Our Popular Menu</h2>
+
+    <p>Discover some of our featured dishes.</p>
+
+    <div class="menu-grid">
+
+      <div class="menu-card">
+        <div class="food-icon"><img class="food-photo" src="images/restaurant-grilled-chicken.webp" alt="Grilled chicken served with vegetables" decoding="async"></div>
+        <h3>Grilled Chicken</h3>
+        <p>Juicy grilled chicken served with fresh sides.</p>
+        <span class="price">$12.00</span>
+      </div>
+
+      <div class="menu-card">
+        <div class="food-icon"><img class="food-photo" src="images/restaurant-pasta.webp" alt="Pasta served with sauce on a plate" decoding="async"></div>
+        <h3>Italian Pasta</h3>
+        <p>Delicious pasta with a rich signature sauce.</p>
+        <span class="price">$10.00</span>
+      </div>
+
+      <div class="menu-card">
+        <div class="food-icon"><img class="food-photo" src="images/restaurant-burger.webp" alt="Burger served on a plate" decoding="async"></div>
+        <h3>Classic Burger</h3>
+        <p>A tasty burger made with fresh ingredients.</p>
+        <span class="price">$9.00</span>
+      </div>
+
+      <div class="menu-card">
+        <div class="food-icon"><img class="food-photo" src="images/restaurant-pizza.webp" alt="Freshly baked pizza with toppings" loading="lazy" decoding="async"></div>
+        <h3>Special Pizza</h3>
+        <p>Freshly prepared pizza with delicious toppings.</p>
+        <span class="price">$14.00</span>
+      </div>
+
+      <div class="menu-card">
+        <div class="food-icon"><img class="food-photo" src="images/restaurant-salad.webp" alt="Fresh salad with vegetables in a bowl" loading="lazy" decoding="async"></div>
+        <h3>Fresh Salad</h3>
+        <p>A refreshing combination of fresh vegetables.</p>
+        <span class="price">$7.00</span>
+      </div>
+
+      <div class="menu-card">
+        <div class="food-icon"><img class="food-photo" src="images/restaurant-cake.webp" alt="Chocolate cake on a serving plate" loading="lazy" decoding="async"></div>
+        <h3>Chocolate Cake</h3>
+        <p>A rich and delicious chocolate dessert.</p>
+        <span class="price">$6.00</span>
+      </div>
+
+    </div>
+
+  </section>
+
+  <section class="contact" id="contact">
+
+    <h2>Visit Our Restaurant</h2>
+
+    <p>Email: jeanmaxauguste8@gmail.com</p>
+
+    <p>Phone: +509 3477 5919</p>
+
+    <p>Opening Hours: Monday - Sunday</p>
+
+  </section>
+
+  <footer>
+
+    <p>© 2026 THE GOLDEN PLATE</p>
+
+    <p>
+      Website developed as a portfolio project
+      by J.M.A TECHNOLOGIES.
+    </p>
+
+    <a href="index.html">
+      Back to J.M.A TECHNOLOGIES
+    </a>
+
+  </footer>
+
+</body>
+
+</html>
