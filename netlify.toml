@@ -1,0 +1,24 @@
+"$schema" = "https://open-api.netlify.com/netlify.schema.json"
+
+[build]
+  publish = "BUSNESS_WEBSITE"
+
+[[redirects]]
+  from = "/busness_website"
+  to = "/"
+  status = 301
+
+[[redirects]]
+  from = "/busness_website/*"
+  to = "/:splat"
+  status = 301
+
+[[redirects]]
+  from = "/BUSNESS_WEBSITE"
+  to = "/"
+  status = 301
+
+[[redirects]]
+  from = "/BUSNESS_WEBSITE/*"
+  to = "/:splat"
+  status = 301
